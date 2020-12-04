@@ -26,7 +26,7 @@ repositories {
 
 ```
 dependencies {
-    implementation 'com.github.luizaprestes.jda-framework:1.0.0'
+    implementation 'com.github.luizaprestes.jda-framework:VERSION'
 }
 ```
 
@@ -46,7 +46,7 @@ dependencies {
     <dependency>
         <groupId>com.github.luizaprestes.jda-framework</groupId>
         <artifactId>jda-framework</artifactId>
-        <version>1.0.0</version>
+        <version>VERSION</version>
     </dependency>
 </dependencies>
 ```
