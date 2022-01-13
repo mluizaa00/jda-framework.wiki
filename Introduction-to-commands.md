@@ -7,16 +7,15 @@ This framework uses the annotation **@Command** to register a command.
 It can register the name, aliases, permissions and role.
 
 Example: 
-````
+````java
     @Command(
       name = "ping",
       aliases = "pong",
       permissions = Permission.ADMINISTRATOR,
       role = 773622683450736672L
     )
-    public void handlePingCommand(Message context, String[] args) {
+    public void handlePingCommand(final Message context, final String[] args) {
         final TextChannel channel = context.getTextChannel();
-
         channel.sendMessage("Pong!").queue();
     }
 ````
@@ -32,10 +31,10 @@ The CommandFrame simplifies your life! It registers all commands and catch the e
 
 Example:
 
-```
-   final CommandFrame frame = new CommandFrameImpl(new String[]{
-      "!", "-"
-   });
+```java
+   final CommandFrame frame = AbstractCommandFrame.builder()
+     .addPrefixes("!", "-")
+     .build();
 
    frame.loadCommands(new PingCommand());
    frame.build(jda);
@@ -54,8 +53,6 @@ To use it, you just need to use the method below **before** the frame.build meth
 
 Example:
 
-```
-
+```java
 frame.getMessageHolder().setMessage(MessageType.LACK_PERM_MESSAGE, "Custom message!");
-
 ```
